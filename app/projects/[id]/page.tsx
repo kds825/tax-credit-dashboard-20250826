@@ -1,24 +1,12 @@
-"use client";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Progress } from "@/components/ui/progress";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+"use client"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Progress } from "@/components/ui/progress"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import {
   ArrowLeft,
   Calendar,
@@ -30,11 +18,11 @@ import {
   FileText,
   Upload,
   X,
-} from "lucide-react";
-import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
-import { useCurrency } from "@/lib/currency-context";
-import { useState } from "react";
+} from "lucide-react"
+import Link from "next/link"
+import { useParams, useSearchParams } from "next/navigation"
+import { useCurrency } from "@/lib/currency-context"
+import { useState } from "react"
 
 const mockEvidences = [
   {
@@ -92,34 +80,16 @@ const mockEvidences = [
     tags: ["테스트", "성능"],
     fileType: "PDF",
   },
-];
+]
 
 const mockTimeEntries = [
-  {
-    id: 1,
-    date: "2024-01-15",
-    user: "김연구",
-    task: "프로젝트 계획 수립",
-    hours: 8,
-  },
+  { id: 1, date: "2024-01-15", user: "김연구", task: "프로젝트 계획 수립", hours: 8 },
   { id: 2, date: "2024-01-16", user: "이AI", task: "AI 모델 설계", hours: 6 },
-  {
-    id: 3,
-    date: "2024-02-01",
-    user: "박데이터",
-    task: "데이터 전처리",
-    hours: 7,
-  },
+  { id: 3, date: "2024-02-01", user: "박데이터", task: "데이터 전처리", hours: 7 },
   { id: 4, date: "2024-02-20", user: "최개발", task: "백엔드 개발", hours: 8 },
-  {
-    id: 5,
-    date: "2024-03-01",
-    user: "한테스트",
-    task: "성능 테스트",
-    hours: 6,
-  },
+  { id: 5, date: "2024-03-01", user: "한테스트", task: "성능 테스트", hours: 6 },
   { id: 6, date: "2024-03-15", user: "이AI", task: "보고서 작성", hours: 4 },
-];
+]
 
 const mockProjectDetails = {
   1: {
@@ -135,8 +105,7 @@ const mockProjectDetails = {
     endDate: "2024-12-31",
     teamSize: 8,
     manager: "김연구",
-    description:
-      "딥러닝 기술을 활용한 의료 영상 진단 시스템 개발로 진단 정확도 향상 및 의료진 업무 효율성 증대",
+    description: "딥러닝 기술을 활용한 의료 영상 진단 시스템 개발로 진단 정확도 향상 및 의료진 업무 효율성 증대",
     objectives: [
       "의료 영상 분석 AI 모델 개발",
       "실시간 진단 시스템 구축",
@@ -154,60 +123,18 @@ const mockProjectDetails = {
       { name: "조의료", role: "의료 자문", hours: 80 },
     ],
     materials: [
-      {
-        category: "하드웨어",
-        item: "GPU 서버 (RTX 4090 x4)",
-        quantity: 2,
-        unitPrice: "0.4",
-        total: "0.8",
-      },
-      {
-        category: "소프트웨어",
-        item: "CUDA 라이센스",
-        quantity: 4,
-        unitPrice: "0.05",
-        total: "0.2",
-      },
-      {
-        category: "데이터",
-        item: "의료 영상 데이터셋",
-        quantity: 1,
-        unitPrice: "0.15",
-        total: "0.15",
-      },
-      {
-        category: "장비",
-        item: "워크스테이션",
-        quantity: 8,
-        unitPrice: "0.075",
-        total: "0.6",
-      },
+      { category: "하드웨어", item: "GPU 서버 (RTX 4090 x4)", quantity: 2, unitPrice: "0.4", total: "0.8" },
+      { category: "소프트웨어", item: "CUDA 라이센스", quantity: 4, unitPrice: "0.05", total: "0.2" },
+      { category: "데이터", item: "의료 영상 데이터셋", quantity: 1, unitPrice: "0.15", total: "0.15" },
+      { category: "장비", item: "워크스테이션", quantity: 8, unitPrice: "0.075", total: "0.6" },
     ],
     outsourcing: [
-      {
-        vendor: "메디컬AI",
-        service: "의료 영상 전처리",
-        amount: "0.4",
-        period: "3개월",
-        status: "진행중",
-      },
-      {
-        vendor: "클라우드텍",
-        service: "클라우드 인프라",
-        amount: "0.2",
-        period: "12개월",
-        status: "완료",
-      },
-      {
-        vendor: "데이터랩",
-        service: "데이터 라벨링",
-        amount: "0.3",
-        period: "2개월",
-        status: "완료",
-      },
+      { vendor: "메디컬AI", service: "의료 영상 전처리", amount: "0.4", period: "3개월", status: "진행중" },
+      { vendor: "클라우드텍", service: "클라우드 인프라", amount: "0.2", period: "12개월", status: "완료" },
+      { vendor: "데이터랩", service: "데이터 라벨링", amount: "0.3", period: "2개월", status: "완료" },
     ],
   },
-};
+}
 
 const mockLaborCosts = [
   {
@@ -249,7 +176,7 @@ const mockLaborCosts = [
     evidenceFile: null,
     matchStatus: "미연결",
   },
-];
+]
 
 const mockMaterialCosts = [
   {
@@ -288,7 +215,7 @@ const mockMaterialCosts = [
     evidenceFile: null,
     qualified: false,
   },
-];
+]
 
 const mockOutsourcingCosts = [
   {
@@ -328,7 +255,7 @@ const mockOutsourcingCosts = [
     evidenceFile: null,
     status: "보완요청",
   },
-];
+]
 
 const mockResearchNotes = [
   {
@@ -367,82 +294,78 @@ const mockResearchNotes = [
     noteFile: "research_note_week2.pdf",
     status: "첨부완료",
   },
-];
+]
 
 export default function ProjectDetailPage() {
-  const params = useParams();
-  const searchParams = useSearchParams();
-  const projectId = Number.parseInt(params.id as string);
-  const project =
-    mockProjectDetails[projectId as keyof typeof mockProjectDetails];
-  const fromPage = searchParams.get("from");
-  const backUrl = fromPage === "tax-credits" ? "/tax-credits" : "/projects";
-  const backLabel =
-    fromPage === "tax-credits" ? "세액공제 현황" : "프로젝트 목록";
+  const params = useParams()
+  const searchParams = useSearchParams()
+  const projectId = Number.parseInt(params.id as string)
+  const project = mockProjectDetails[projectId as keyof typeof mockProjectDetails]
+  const fromPage = searchParams.get("from")
+  const backUrl = fromPage === "tax-credits" ? "/tax-credits" : "/projects"
+  const backLabel = fromPage === "tax-credits" ? "세액공제 현황" : "프로젝트 목록"
 
-  const { unit, setUnit, formatAmount } = useCurrency();
+  const { unit, setUnit, formatAmount } = useCurrency()
 
-  const [evidences, setEvidences] = useState(mockEvidences);
-  const [selectedEvidences, setSelectedEvidences] = useState<number[]>([]);
+  const [evidences, setEvidences] = useState(mockEvidences)
+  const [selectedEvidences, setSelectedEvidences] = useState<number[]>([])
   const [evidenceFilters, setEvidenceFilters] = useState({
     period: "",
     type: "전체",
     uploader: "전체",
     status: "전체",
     showUnlinkedOnly: false,
-  });
-  const [selectedEvidence, setSelectedEvidence] = useState<any>(null);
-  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-  const [isTimeEntryModalOpen, setIsTimeEntryModalOpen] = useState(false);
-  const [selectedTimeEntries, setSelectedTimeEntries] = useState<number[]>([]);
-  const [selectedLaborItem, setSelectedLaborItem] = useState(null);
-  const [selectedMaterialItem, setSelectedMaterialItem] = useState(null);
-  const [selectedOutsourcingItem, setSelectedOutsourcingItem] = useState(null);
-  const [isDetailPanelOpen, setIsDetailPanelOpen] = useState(false);
-  const [activeEvidenceTab, setActiveEvidenceTab] = useState("labor");
+  })
+  const [selectedEvidence, setSelectedEvidence] = useState<any>(null)
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false)
+  const [isTimeEntryModalOpen, setIsTimeEntryModalOpen] = useState(false)
+  const [selectedTimeEntries, setSelectedTimeEntries] = useState<number[]>([])
+  const [selectedLaborItem, setSelectedLaborItem] = useState(null)
+  const [selectedMaterialItem, setSelectedMaterialItem] = useState(null)
+  const [selectedOutsourcingItem, setSelectedOutsourcingItem] = useState(null)
+  const [isDetailPanelOpen, setIsDetailPanelOpen] = useState(false)
+  const [activeEvidenceTab, setActiveEvidenceTab] = useState("labor")
 
   if (!project) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <Card className="p-8 text-center">
           <CardContent>
-            <p className="text-muted-foreground mb-4">
-              프로젝트를 찾을 수 없습니다.
-            </p>
+            <p className="text-muted-foreground mb-4">프로젝트를 찾을 수 없습니다.</p>
             <Link href="/projects">
               <Button>프로젝트 목록으로</Button>
             </Link>
           </CardContent>
         </Card>
       </div>
-    );
+    )
   }
 
   const getTypeColor = (type: string) => {
     switch (type) {
       case "국가전략":
-        return "bg-chart-1 text-white";
+        return "bg-chart-1 text-white"
       case "신성장":
-        return "bg-chart-2 text-white";
+        return "bg-chart-2 text-white"
       case "일반":
-        return "bg-chart-3 text-white";
+        return "bg-chart-3 text-white"
       default:
-        return "bg-gray-500 text-white";
+        return "bg-gray-500 text-white"
     }
-  };
+  }
 
   const getStatusColor = (status: string) => {
     switch (status) {
       case "검증":
-        return "bg-green-100 text-green-800";
+        return "bg-green-100 text-green-800"
       case "제출":
-        return "bg-blue-100 text-blue-800";
+        return "bg-blue-100 text-blue-800"
       case "반려":
-        return "bg-red-100 text-red-800";
+        return "bg-red-100 text-red-800"
       default:
-        return "bg-gray-100 text-gray-800";
+        return "bg-gray-100 text-gray-800"
     }
-  };
+  }
 
   const getTypeColor2 = (type: string) => {
     const colors = {
@@ -455,55 +378,29 @@ export default function ProjectDetailPage() {
       회의록: "bg-indigo-100 text-indigo-800",
       테스트결과: "bg-pink-100 text-pink-800",
       기타: "bg-gray-100 text-gray-800",
-    };
-    return colors[type as keyof typeof colors] || colors["기타"];
-  };
+    }
+    return colors[type as keyof typeof colors] || colors["기타"]
+  }
 
   const filteredEvidences = evidences.filter((evidence) => {
-    if (
-      evidenceFilters.type !== "전체" &&
-      evidence.type !== evidenceFilters.type
-    )
-      return false;
-    if (
-      evidenceFilters.uploader !== "전체" &&
-      evidence.uploader !== evidenceFilters.uploader
-    )
-      return false;
-    if (
-      evidenceFilters.status !== "전체" &&
-      evidenceFilters.status !== evidence.status
-    )
-      return false;
-    if (
-      evidenceFilters.showUnlinkedOnly &&
-      evidence.linkedTimeEntries.length > 0
-    )
-      return false;
-    return true;
-  });
+    if (evidenceFilters.type !== "전체" && evidence.type !== evidenceFilters.type) return false
+    if (evidenceFilters.uploader !== "전체" && evidence.uploader !== evidenceFilters.uploader) return false
+    if (evidenceFilters.status !== "전체" && evidenceFilters.status !== evidence.status) return false
+    if (evidenceFilters.showUnlinkedOnly && evidence.linkedTimeEntries.length > 0) return false
+    return true
+  })
 
-  const totalEvidences = evidences.length;
-  const verifiedEvidences = evidences.filter((e) => e.status === "검증").length;
-  const linkedEvidences = evidences.filter(
-    (e) => e.linkedTimeEntries.length > 0
-  ).length;
-  const verificationRate =
-    totalEvidences > 0
-      ? Math.round((verifiedEvidences / totalEvidences) * 100)
-      : 0;
-  const linkageRate =
-    totalEvidences > 0
-      ? Math.round((linkedEvidences / totalEvidences) * 100)
-      : 0;
+  const totalEvidences = evidences.length
+  const verifiedEvidences = evidences.filter((e) => e.status === "검증").length
+  const linkedEvidences = evidences.filter((e) => e.linkedTimeEntries.length > 0).length
+  const verificationRate = totalEvidences > 0 ? Math.round((verifiedEvidences / totalEvidences) * 100) : 0
+  const linkageRate = totalEvidences > 0 ? Math.round((linkedEvidences / totalEvidences) * 100) : 0
 
   const handleEvidenceSelect = (evidenceId: number) => {
     setSelectedEvidences((prev) =>
-      prev.includes(evidenceId)
-        ? prev.filter((id) => id !== evidenceId)
-        : [...prev, evidenceId]
-    );
-  };
+      prev.includes(evidenceId) ? prev.filter((id) => id !== evidenceId) : [...prev, evidenceId],
+    )
+  }
 
   const handleTimeEntryLink = () => {
     // Link selected evidences to selected time entries
@@ -511,48 +408,34 @@ export default function ProjectDetailPage() {
       if (selectedEvidences.includes(evidence.id)) {
         const newTimeEntries = selectedTimeEntries
           .map((teId) => {
-            const timeEntry = mockTimeEntries.find((te) => te.id === teId);
-            return timeEntry
-              ? { date: timeEntry.date, hours: timeEntry.hours }
-              : null;
+            const timeEntry = mockTimeEntries.find((te) => te.id === teId)
+            return timeEntry ? { date: timeEntry.date, hours: timeEntry.hours } : null
           })
-          .filter(Boolean);
+          .filter(Boolean)
 
         return {
           ...evidence,
           linkedTimeEntries: [...evidence.linkedTimeEntries, ...newTimeEntries],
-        };
+        }
       }
-      return evidence;
-    });
+      return evidence
+    })
 
-    setEvidences(updatedEvidences);
-    setSelectedEvidences([]);
-    setSelectedTimeEntries([]);
-    setIsTimeEntryModalOpen(false);
-  };
+    setEvidences(updatedEvidences)
+    setSelectedEvidences([])
+    setSelectedTimeEntries([])
+    setIsTimeEntryModalOpen(false)
+  }
 
   const handleStatusChange = (evidenceId: number, newStatus: string) => {
     setEvidences((prev) =>
-      prev.map((evidence) =>
-        evidence.id === evidenceId
-          ? { ...evidence, status: newStatus }
-          : evidence
-      )
-    );
-  };
+      prev.map((evidence) => (evidence.id === evidenceId ? { ...evidence, status: newStatus } : evidence)),
+    )
+  }
 
   const exportTaxPackage = () => {
     const csvContent = [
-      [
-        "제목",
-        "유형",
-        "업로더",
-        "업로드일",
-        "상태",
-        "연결된 타임엔트리",
-        "태그",
-      ].join(","),
+      ["제목", "유형", "업로더", "업로드일", "상태", "연결된 타임엔트리", "태그"].join(","),
       ...filteredEvidences.map((evidence) =>
         [
           evidence.title,
@@ -560,35 +443,25 @@ export default function ProjectDetailPage() {
           evidence.uploader,
           evidence.uploadDate,
           evidence.status,
-          evidence.linkedTimeEntries
-            .map((te) => `${te.date}(${te.hours}h)`)
-            .join(";"),
+          evidence.linkedTimeEntries.map((te) => `${te.date}(${te.hours}h)`).join(";"),
           evidence.tags.join(";"),
-        ].join(",")
+        ].join(","),
       ),
-    ].join("\n");
+    ].join("\n")
 
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${project.name}_증빙자료_${
-      new Date().toISOString().split("T")[0]
-    }.csv`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8" })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement("a")
+    link.href = url
+    link.download = `${project.name}_증빙자료_${new Date().toISOString().split("T")[0]}.csv`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+  }
 
-  const totalMaterialCost = project.materials.reduce(
-    (sum, item) => sum + Number.parseFloat(item.total),
-    0
-  );
-  const totalOutsourcingCost = project.outsourcing.reduce(
-    (sum, item) => sum + Number.parseFloat(item.amount),
-    0
-  );
+  const totalMaterialCost = project.materials.reduce((sum, item) => sum + Number.parseFloat(item.total), 0)
+  const totalOutsourcingCost = project.outsourcing.reduce((sum, item) => sum + Number.parseFloat(item.amount), 0)
 
   const generateReport = () => {
     const reportContent = `
@@ -617,49 +490,33 @@ ${project.objectives.map((obj, i) => `${i + 1}. ${obj}`).join("\n")}
 
 연구진 현황
 ---------
-${project.team
-  .map((member) => `${member.name} (${member.role}) - ${member.hours}시간`)
-  .join("\n")}
+${project.team.map((member) => `${member.name} (${member.role}) - ${member.hours}시간`).join("\n")}
 
 재료비 내역
 ---------
-${project.materials
-  .map(
-    (material) =>
-      `${material.category}: ${material.item} - ${formatAmount(material.total)}`
-  )
-  .join("\n")}
+${project.materials.map((material) => `${material.category}: ${material.item} - ${formatAmount(material.total)}`).join("\n")}
 재료비 총액: ${formatAmount(totalMaterialCost.toString())}
 
 외주비 내역
 ---------
-${project.outsourcing
-  .map(
-    (contract) =>
-      `${contract.vendor}: ${contract.service} - ${formatAmount(
-        contract.amount
-      )} (${contract.status})`
-  )
-  .join("\n")}
+${project.outsourcing.map((contract) => `${contract.vendor}: ${contract.service} - ${formatAmount(contract.amount)} (${contract.status})`).join("\n")}
 외주비 총액: ${formatAmount(totalOutsourcingCost.toString())}
-    `.trim();
+    `.trim()
 
-    const blob = new Blob([reportContent], {
-      type: "text/plain;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${project.name}_종합보고서.txt`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
+    const blob = new Blob([reportContent], { type: "text/plain;charset=utf-8" })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement("a")
+    link.href = url
+    link.download = `${project.name}_종합보고서.txt`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+  }
 
   const printReport = () => {
-    const printWindow = window.open("", "_blank");
-    if (!printWindow) return;
+    const printWindow = window.open("", "_blank")
+    if (!printWindow) return
 
     const printContent = `
       <!DOCTYPE html>
@@ -683,12 +540,8 @@ ${project.outsourcing
           <h1>${project.name} - 종합 보고서</h1>
           
           <div style="display: flex; gap: 20px; margin: 20px 0;">
-            <div><strong>프로젝트 유형:</strong> <span class="badge">${
-              project.type
-            }</span></div>
-            <div><strong>상태:</strong> <span class="badge">${
-              project.status
-            }</span></div>
+            <div><strong>프로젝트 유형:</strong> <span class="badge">${project.type}</span></div>
+            <div><strong>상태:</strong> <span class="badge">${project.status}</span></div>
             <div><strong>진행률:</strong> ${project.progress}%</div>
           </div>
           
@@ -706,19 +559,11 @@ ${project.outsourcing
 
           <h2>프로젝트 정보</h2>
           <table>
-            <tr><td><strong>시작일</strong></td><td>${
-              project.startDate
-            }</td></tr>
+            <tr><td><strong>시작일</strong></td><td>${project.startDate}</td></tr>
             <tr><td><strong>종료일</strong></td><td>${project.endDate}</td></tr>
-            <tr><td><strong>총 예산</strong></td><td>${formatAmount(
-              project.budget
-            )}</td></tr>
-            <tr><td><strong>사용액</strong></td><td>${formatAmount(
-              project.spent
-            )}</td></tr>
-            <tr><td><strong>잔여 예산</strong></td><td>${formatAmount(
-              project.remaining
-            )}</td></tr>
+            <tr><td><strong>총 예산</strong></td><td>${formatAmount(project.budget)}</td></tr>
+            <tr><td><strong>사용액</strong></td><td>${formatAmount(project.spent)}</td></tr>
+            <tr><td><strong>잔여 예산</strong></td><td>${formatAmount(project.remaining)}</td></tr>
           </table>
 
           <h2>연구진 현황</h2>
@@ -735,7 +580,7 @@ ${project.outsourcing
                   <td>${member.role}</td>
                   <td>${member.hours}시간</td>
                 </tr>
-              `
+              `,
                 )
                 .join("")}
             </tbody>
@@ -757,14 +602,12 @@ ${project.outsourcing
                   <td>${formatAmount(material.unitPrice)}</td>
                   <td>${formatAmount(material.total)}</td>
                 </tr>
-              `
+              `,
                 )
                 .join("")}
             </tbody>
           </table>
-          <p><strong>재료비 총액: ${formatAmount(
-            totalMaterialCost.toString()
-          )}</strong></p>
+          <p><strong>재료비 총액: ${formatAmount(totalMaterialCost.toString())}</strong></p>
 
           <h2>외주비 상세내역</h2>
           <table>
@@ -782,23 +625,21 @@ ${project.outsourcing
                   <td>${contract.period}</td>
                   <td>${contract.status}</td>
                 </tr>
-              `
+              `,
                 )
                 .join("")}
             </tbody>
           </table>
-          <p><strong>외주비 총액: ${formatAmount(
-            totalOutsourcingCost.toString()
-          )}</strong></p>
+          <p><strong>외주비 총액: ${formatAmount(totalOutsourcingCost.toString())}</strong></p>
         </body>
       </html>
-    `;
+    `
 
-    printWindow.document.write(printContent);
-    printWindow.document.close();
-    printWindow.focus();
-    printWindow.print();
-  };
+    printWindow.document.write(printContent)
+    printWindow.document.close()
+    printWindow.focus()
+    printWindow.print()
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -814,23 +655,17 @@ ${project.outsourcing
             </Link>
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-2xl font-serif font-bold text-foreground">
-                  {project.name}
-                </h1>
-                <Badge className={`${getTypeColor(project.type)}`}>
-                  {project.type}
-                </Badge>
+                <h1 className="text-2xl font-serif font-bold text-foreground">{project.name}</h1>
+                <Badge className={`${getTypeColor(project.type)}`}>{project.type}</Badge>
                 <Badge variant="outline">{project.status}</Badge>
               </div>
-              <p className="text-sm text-muted-foreground">
-                {project.description}
-              </p>
+              <p className="text-sm text-muted-foreground">{project.description}</p>
             </div>
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2">
                 <span className="text-sm text-muted-foreground">단위:</span>
                 <Select value={unit} onValueChange={setUnit}>
-                  <SelectTrigger className="w-24 border border-gray-300 shadow-xs">
+                  <SelectTrigger className="w-24">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -853,18 +688,14 @@ ${project.outsourcing
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      <div className="container mx-auto px-6 py-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <Card>
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">
-                    진행률
-                  </p>
-                  <p className="text-2xl font-bold text-foreground">
-                    {project.progress}%
-                  </p>
+                  <p className="text-sm font-medium text-muted-foreground">진행률</p>
+                  <p className="text-2xl font-bold text-foreground">{project.progress}%</p>
                   <Progress value={project.progress} className="mt-2" />
                 </div>
                 <TrendingUp className="h-8 w-8 text-chart-1" />
@@ -875,15 +706,9 @@ ${project.outsourcing
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">
-                    총 예산
-                  </p>
-                  <p className="text-2xl font-bold text-foreground">
-                    {formatAmount(project.budget)}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    잔여: {formatAmount(project.remaining)}
-                  </p>
+                  <p className="text-sm font-medium text-muted-foreground">총 예산</p>
+                  <p className="text-2xl font-bold text-foreground">{formatAmount(project.budget)}</p>
+                  <p className="text-sm text-muted-foreground">잔여: {formatAmount(project.remaining)}</p>
                 </div>
                 <DollarSign className="h-8 w-8 text-chart-2" />
               </div>
@@ -893,12 +718,8 @@ ${project.outsourcing
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">
-                    사용액
-                  </p>
-                  <p className="text-2xl font-bold text-foreground">
-                    {formatAmount(project.spent)}
-                  </p>
+                  <p className="text-sm font-medium text-muted-foreground">사용액</p>
+                  <p className="text-2xl font-bold text-foreground">{formatAmount(project.spent)}</p>
                   <p className="text-sm text-accent">총 집행 금액</p>
                 </div>
                 <Calendar className="h-8 w-8 text-chart-3" />
@@ -908,7 +729,7 @@ ${project.outsourcing
         </div>
 
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5 bg-gray-200 text-black">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="overview">프로젝트 개요</TabsTrigger>
             <TabsTrigger value="team">연구진 및 투입시간</TabsTrigger>
             <TabsTrigger value="materials">재료비 상세내역</TabsTrigger>
@@ -948,12 +769,8 @@ ${project.outsourcing
                       <p className="font-medium">{project.endDate}</p>
                     </div>
                     <div>
-                      <p className="text-sm text-muted-foreground">
-                        프로젝트 유형
-                      </p>
-                      <Badge className={`${getTypeColor(project.type)} mt-1`}>
-                        {project.type}
-                      </Badge>
+                      <p className="text-sm text-muted-foreground">프로젝트 유형</p>
+                      <Badge className={`${getTypeColor(project.type)} mt-1`}>{project.type}</Badge>
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">현재 상태</p>
@@ -986,15 +803,9 @@ ${project.outsourcing
                     <tbody>
                       {project.team.map((member, index) => (
                         <tr key={index} className="border-b hover:bg-muted/50">
-                          <td className="py-3 px-4 font-medium">
-                            {member.name}
-                          </td>
-                          <td className="py-3 px-4 text-muted-foreground">
-                            {member.role}
-                          </td>
-                          <td className="py-3 px-4 text-right">
-                            {member.hours}시간
-                          </td>
+                          <td className="py-3 px-4 font-medium">{member.name}</td>
+                          <td className="py-3 px-4 text-muted-foreground">{member.role}</td>
+                          <td className="py-3 px-4 text-right">{member.hours}시간</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1008,9 +819,7 @@ ${project.outsourcing
             <Card>
               <CardHeader>
                 <CardTitle className="font-serif">재료비 상세내역</CardTitle>
-                <CardDescription>
-                  장비, 소프트웨어 및 기타 재료 구매 내역
-                </CardDescription>
+                <CardDescription>장비, 소프트웨어 및 기타 재료 구매 내역</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="overflow-x-auto">
@@ -1030,18 +839,10 @@ ${project.outsourcing
                           <td className="py-3 px-4">
                             <Badge variant="outline">{material.category}</Badge>
                           </td>
-                          <td className="py-3 px-4 font-medium">
-                            {material.item}
-                          </td>
-                          <td className="py-3 px-4 text-right">
-                            {material.quantity}
-                          </td>
-                          <td className="py-3 px-4 text-right">
-                            {formatAmount(material.unitPrice)}
-                          </td>
-                          <td className="py-3 px-4 text-right font-medium">
-                            {formatAmount(material.total)}
-                          </td>
+                          <td className="py-3 px-4 font-medium">{material.item}</td>
+                          <td className="py-3 px-4 text-right">{material.quantity}</td>
+                          <td className="py-3 px-4 text-right">{formatAmount(material.unitPrice)}</td>
+                          <td className="py-3 px-4 text-right font-medium">{formatAmount(material.total)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1055,9 +856,7 @@ ${project.outsourcing
             <Card>
               <CardHeader>
                 <CardTitle className="font-serif">외주비 상세내역</CardTitle>
-                <CardDescription>
-                  외부 업체 용역 및 서비스 계약 현황
-                </CardDescription>
+                <CardDescription>외부 업체 용역 및 서비스 계약 현황</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -1066,12 +865,8 @@ ${project.outsourcing
                       <CardContent className="p-6">
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
-                            <h3 className="font-medium text-lg">
-                              {contract.vendor}
-                            </h3>
-                            <p className="text-muted-foreground mt-1">
-                              {contract.service}
-                            </p>
+                            <h3 className="font-medium text-lg">{contract.vendor}</h3>
+                            <p className="text-muted-foreground mt-1">{contract.service}</p>
                             <div className="flex items-center gap-4 mt-3 text-sm">
                               <div className="flex items-center gap-1">
                                 <DollarSign className="h-4 w-4" />
@@ -1083,13 +878,7 @@ ${project.outsourcing
                               </div>
                             </div>
                           </div>
-                          <Badge
-                            variant={
-                              contract.status === "완료"
-                                ? "default"
-                                : "secondary"
-                            }
-                          >
+                          <Badge variant={contract.status === "완료" ? "default" : "secondary"}>
                             {contract.status}
                           </Badge>
                         </div>
@@ -1148,16 +937,11 @@ ${project.outsourcing
                       <div className="space-y-6">
                         {/* 상단 액션 바 */}
                         <div className="flex justify-between items-center">
-                          <h3 className="text-xl font-semibold">
-                            연구 노트 첨부
-                          </h3>
+                          <h3 className="text-xl font-semibold">연구 노트 첨부</h3>
                           <div className="flex gap-2">
-                            <Input
-                              placeholder="연구원 검색..."
-                              className="w-40 border border-gray-300 shadow-xs"
-                            />
+                            <Input placeholder="연구원 검색..." className="w-40" />
                             <Select>
-                              <SelectTrigger className="w-32 border border-gray-300 shadow-xs">
+                              <SelectTrigger className="w-32">
                                 <SelectValue placeholder="기간" />
                               </SelectTrigger>
                               <SelectContent>
@@ -1179,28 +963,16 @@ ${project.outsourcing
 
                         {/* 연구 노트 테이블 */}
                         <div className="border rounded-xl overflow-hidden">
-                          <div>
-                            <table>
+                          <div className="overflow-x-auto">
+                            <table className="w-full">
                               <thead className="bg-muted/50 sticky top-0">
                                 <tr>
-                                  <th className="text-left text-sm font-semibold p-3 w-32">
-                                    연구원
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    주(Week)
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3 w-24">
-                                    시간
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    연구 내용
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    연구 노트
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    첨부 상태
-                                  </th>
+                                  <th className="text-left text-sm font-semibold p-3">연구원</th>
+                                  <th className="text-left text-sm font-semibold p-3">주(Week)</th>
+                                  <th className="text-left text-sm font-semibold p-3">시간</th>
+                                  <th className="text-left text-sm font-semibold p-3">연구 내용</th>
+                                  <th className="text-left text-sm font-semibold p-3">연구 노트</th>
+                                  <th className="text-left text-sm font-semibold p-3">첨부 상태</th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -1213,18 +985,14 @@ ${project.outsourcing
                                     <td className="p-3">
                                       <div className="flex items-center gap-2">
                                         <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                                          <span className="text-sm font-medium">
-                                            {note.researcher.charAt(0)}
-                                          </span>
+                                          <span className="text-sm font-medium">{note.researcher.charAt(0)}</span>
                                         </div>
                                         <span>{note.researcher}</span>
                                       </div>
                                     </td>
                                     <td className="p-3">{note.week}</td>
                                     <td className="p-3">{note.hours}시간</td>
-                                    <td className="p-3">
-                                      {note.researchContent}
-                                    </td>
+                                    <td className="p-3">{note.researchContent}</td>
                                     <td className="p-3">{note.noteFile}</td>
                                     <td className="p-3">
                                       <div className="flex items-center gap-2">
@@ -1233,17 +1001,14 @@ ${project.outsourcing
                                             note.status === "첨부완료"
                                               ? "default"
                                               : note.status === "검토중"
-                                              ? "secondary"
-                                              : "destructive"
+                                                ? "secondary"
+                                                : "destructive"
                                           }
                                           className="text-xs"
                                         >
-                                          {note.status === "첨부완료" &&
-                                            "✅ 첨부완료"}
-                                          {note.status === "검토중" &&
-                                            "📄 검토중"}
-                                          {note.status === "업로드 필요" &&
-                                            "⚠️ 업로드 필요"}
+                                          {note.status === "첨부완료" && "✅ 첨부완료"}
+                                          {note.status === "검토중" && "📄 검토중"}
+                                          {note.status === "업로드 필요" && "⚠️ 업로드 필요"}
                                         </Badge>
                                       </div>
                                     </td>
@@ -1256,27 +1021,16 @@ ${project.outsourcing
                                   <td className="p-3 font-semibold">4주차</td>
                                   <td className="p-3 font-semibold">155시간</td>
                                   <td className="p-3 font-semibold">-</td>
-                                  <td className="p-3 font-semibold">
-                                    3개 파일
-                                  </td>
+                                  <td className="p-3 font-semibold">3개 파일</td>
                                   <td className="p-3 font-semibold">
                                     <div className="flex gap-1">
-                                      <Badge
-                                        variant="default"
-                                        className="text-xs"
-                                      >
+                                      <Badge variant="default" className="text-xs">
                                         완료 2
                                       </Badge>
-                                      <Badge
-                                        variant="secondary"
-                                        className="text-xs"
-                                      >
+                                      <Badge variant="secondary" className="text-xs">
                                         검토 1
                                       </Badge>
-                                      <Badge
-                                        variant="destructive"
-                                        className="text-xs"
-                                      >
+                                      <Badge variant="destructive" className="text-xs">
                                         대기 1
                                       </Badge>
                                     </div>
@@ -1295,10 +1049,7 @@ ${project.outsourcing
                         <div className="flex justify-between items-center">
                           <h3 className="text-xl font-semibold">재료비 증빙</h3>
                           <div className="flex gap-2">
-                            <Input
-                              placeholder="품목/거래처 검색..."
-                              className="w-40"
-                            />
+                            <Input placeholder="품목/거래처 검색..." className="w-40" />
                             <Select>
                               <SelectTrigger className="w-32">
                                 <SelectValue placeholder="기간" />
@@ -1325,24 +1076,12 @@ ${project.outsourcing
                             <table className="w-full">
                               <thead className="bg-muted/50 sticky top-0">
                                 <tr>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    품목명
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    규격/수량
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    단가
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    금액
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    거래처
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    증빙파일
-                                  </th>
+                                  <th className="text-left text-sm font-semibold p-3">품목명</th>
+                                  <th className="text-left text-sm font-semibold p-3">규격/수량</th>
+                                  <th className="text-left text-sm font-semibold p-3">단가</th>
+                                  <th className="text-left text-sm font-semibold p-3">금액</th>
+                                  <th className="text-left text-sm font-semibold p-3">거래처</th>
+                                  <th className="text-left text-sm font-semibold p-3">증빙파일</th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -1353,10 +1092,7 @@ ${project.outsourcing
                                   <td className="p-3">₩500,000</td>
                                   <td className="p-3">화학연구소</td>
                                   <td className="p-3">
-                                    <Badge
-                                      variant="default"
-                                      className="text-xs"
-                                    >
+                                    <Badge variant="default" className="text-xs">
                                       📄 영수증
                                     </Badge>
                                   </td>
@@ -1368,10 +1104,7 @@ ${project.outsourcing
                                   <td className="p-3">₩2,000,000</td>
                                   <td className="p-3">정밀기기</td>
                                   <td className="p-3">
-                                    <Badge
-                                      variant="destructive"
-                                      className="text-xs"
-                                    >
+                                    <Badge variant="destructive" className="text-xs">
                                       ⬆ 누락
                                     </Badge>
                                   </td>
@@ -1399,10 +1132,7 @@ ${project.outsourcing
                         <div className="flex justify-between items-center">
                           <h3 className="text-xl font-semibold">외주비 증빙</h3>
                           <div className="flex gap-2">
-                            <Input
-                              placeholder="용역명/공급업체 검색..."
-                              className="w-40"
-                            />
+                            <Input placeholder="용역명/공급업체 검색..." className="w-40" />
                             <Select>
                               <SelectTrigger className="w-32">
                                 <SelectValue placeholder="기간" />
@@ -1429,24 +1159,12 @@ ${project.outsourcing
                             <table className="w-full">
                               <thead className="bg-muted/50 sticky top-0">
                                 <tr>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    용역명
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    계약기간
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    진행률
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    금액
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    공급업체
-                                  </th>
-                                  <th className="text-left text-sm font-semibold p-3">
-                                    증빙파일
-                                  </th>
+                                  <th className="text-left text-sm font-semibold p-3">용역명</th>
+                                  <th className="text-left text-sm font-semibold p-3">계약기간</th>
+                                  <th className="text-left text-sm font-semibold p-3">진행률</th>
+                                  <th className="text-left text-sm font-semibold p-3">금액</th>
+                                  <th className="text-left text-sm font-semibold p-3">공급업체</th>
+                                  <th className="text-left text-sm font-semibold p-3">증빙파일</th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -1456,10 +1174,7 @@ ${project.outsourcing
                                   <td className="p-3">
                                     <div className="flex items-center gap-2">
                                       <div className="w-16 bg-gray-200 rounded-full h-2">
-                                        <div
-                                          className="bg-gray-500 h-2 rounded-full"
-                                          style={{ width: "30%" }}
-                                        ></div>
+                                        <div className="bg-gray-500 h-2 rounded-full" style={{ width: "30%" }}></div>
                                       </div>
                                       <span className="text-sm">30%</span>
                                     </div>
@@ -1467,10 +1182,7 @@ ${project.outsourcing
                                   <td className="p-3">₩5,000,000</td>
                                   <td className="p-3">데이터솔루션</td>
                                   <td className="p-3">
-                                    <Badge
-                                      variant="default"
-                                      className="text-xs"
-                                    >
+                                    <Badge variant="default" className="text-xs">
                                       ✅ 검토완료
                                     </Badge>
                                   </td>
@@ -1481,10 +1193,7 @@ ${project.outsourcing
                                   <td className="p-3">
                                     <div className="flex items-center gap-2">
                                       <div className="w-16 bg-gray-200 rounded-full h-2">
-                                        <div
-                                          className="bg-green-500 h-2 rounded-full"
-                                          style={{ width: "85%" }}
-                                        ></div>
+                                        <div className="bg-green-500 h-2 rounded-full" style={{ width: "85%" }}></div>
                                       </div>
                                       <span className="text-sm">85%</span>
                                     </div>
@@ -1492,10 +1201,7 @@ ${project.outsourcing
                                   <td className="p-3">₩15,000,000</td>
                                   <td className="p-3">테크솔루션</td>
                                   <td className="p-3">
-                                    <Badge
-                                      variant="secondary"
-                                      className="text-xs"
-                                    >
+                                    <Badge variant="secondary" className="text-xs">
                                       📄 미확인
                                     </Badge>
                                   </td>
@@ -1524,41 +1230,29 @@ ${project.outsourcing
             {/* 우측 슬라이드 패널 */}
             {isDetailPanelOpen && (
               <div className="fixed inset-y-0 right-0 w-96 bg-background border-l shadow-lg z-50 overflow-auto">
-                <div className="p-8">
+                <div className="p-6">
                   <div className="flex justify-between items-center mb-4">
                     <h3 className="text-lg font-semibold">연구노트 상세</h3>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setIsDetailPanelOpen(false)}
-                    >
+                    <Button variant="ghost" size="sm" onClick={() => setIsDetailPanelOpen(false)}>
                       <X className="h-4 w-4" />
                     </Button>
                   </div>
                   <div className="space-y-4">
                     <div>
                       <Label>연구원</Label>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        김연구
-                      </p>
+                      <p className="text-sm text-muted-foreground mt-1">김연구</p>
                     </div>
                     <div>
                       <Label>연구 기간</Label>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        2025년 1주차 (1/6-1/12)
-                      </p>
+                      <p className="text-sm text-muted-foreground mt-1">2025년 1주차 (1/6-1/12)</p>
                     </div>
                     <div>
                       <Label>투입 시간</Label>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        40시간
-                      </p>
+                      <p className="text-sm text-muted-foreground mt-1">40시간</p>
                     </div>
                     <div>
                       <Label>연구 내용</Label>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        AI 모델 알고리즘 개발 및 성능 최적화
-                      </p>
+                      <p className="text-sm text-muted-foreground mt-1">AI 모델 알고리즘 개발 및 성능 최적화</p>
                     </div>
                     <div>
                       <Label>코멘트</Label>
@@ -1571,9 +1265,7 @@ ${project.outsourcing
                     <div>
                       <Label>연구노트 파일</Label>
                       <div className="mt-1 p-4 border-2 border-dashed rounded-lg text-center">
-                        <p className="text-sm text-muted-foreground">
-                          연구노트 파일을 드래그하거나 클릭하여 업로드
-                        </p>
+                        <p className="text-sm text-muted-foreground">연구노트 파일을 드래그하거나 클릭하여 업로드</p>
                       </div>
                     </div>
                     <div className="flex gap-2">
@@ -1593,5 +1285,5 @@ ${project.outsourcing
         </Tabs>
       </div>
     </div>
-  );
+  )
 }

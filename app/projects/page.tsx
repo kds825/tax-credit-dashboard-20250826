@@ -1,17 +1,11 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { useState } from "react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Input } from "@/components/ui/input"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
   Search,
   MoreHorizontal,
@@ -22,9 +16,9 @@ import {
   CheckCircle,
   Clock,
   ArrowLeft,
-} from "lucide-react";
-import Link from "next/link";
-import { useCurrency } from "@/lib/currency-context";
+} from "lucide-react"
+import Link from "next/link"
+import { useCurrency } from "@/lib/currency-context"
 
 const mockProjects = [
   {
@@ -105,64 +99,55 @@ const mockProjects = [
     teamSize: 9,
     manager: "한자율",
   },
-];
+]
 
 export default function ProjectsPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [filterType, setFilterType] = useState("all");
-  const [filterStatus, setFilterStatus] = useState("all");
+  const [searchTerm, setSearchTerm] = useState("")
+  const [filterType, setFilterType] = useState("all")
+  const [filterStatus, setFilterStatus] = useState("all")
 
-  const { unit, setUnit, formatAmount } = useCurrency();
+  const { unit, setUnit, formatAmount } = useCurrency()
 
   const filteredProjects = mockProjects.filter((project) => {
-    const matchesSearch = project.name
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
-    const matchesType = filterType === "all" || project.type === filterType;
-    const matchesStatus =
-      filterStatus === "all" || project.status === filterStatus;
-    return matchesSearch && matchesType && matchesStatus;
-  });
+    const matchesSearch = project.name.toLowerCase().includes(searchTerm.toLowerCase())
+    const matchesType = filterType === "all" || project.type === filterType
+    const matchesStatus = filterStatus === "all" || project.status === filterStatus
+    return matchesSearch && matchesType && matchesStatus
+  })
 
   const getStatusIcon = (status: string) => {
     switch (status) {
       case "완료":
-        return <CheckCircle className="h-4 w-4 text-green-600" />;
+        return <CheckCircle className="h-4 w-4 text-green-600" />
       case "진행중":
-        return <Clock className="h-4 w-4 text-blue-600" />;
+        return <Clock className="h-4 w-4 text-blue-600" />
       case "지연":
-        return <AlertCircle className="h-4 w-4 text-red-600" />;
+        return <AlertCircle className="h-4 w-4 text-red-600" />
       case "검토중":
-        return <Clock className="h-4 w-4 text-yellow-600" />;
+        return <Clock className="h-4 w-4 text-yellow-600" />
       default:
-        return <Clock className="h-4 w-4 text-gray-600" />;
+        return <Clock className="h-4 w-4 text-gray-600" />
     }
-  };
+  }
 
   const getTypeColor = (type: string) => {
     switch (type) {
       case "국가전략":
-        return "bg-chart-1 text-white";
+        return "bg-chart-1 text-white"
       case "신성장":
-        return "bg-chart-2 text-white";
+        return "bg-chart-2 text-white"
       case "일반":
-        return "bg-chart-3 text-white";
+        return "bg-chart-3 text-white"
       default:
-        return "bg-gray-500 text-white";
+        return "bg-gray-500 text-white"
     }
-  };
+  }
 
   const totalStats = {
     totalProjects: filteredProjects.length,
-    totalBudget: filteredProjects.reduce(
-      (sum, p) => sum + Number.parseFloat(p.budget),
-      0
-    ),
-    totalSpent: filteredProjects.reduce(
-      (sum, p) => sum + Number.parseFloat(p.spent),
-      0
-    ),
-  };
+    totalBudget: filteredProjects.reduce((sum, p) => sum + Number.parseFloat(p.budget), 0),
+    totalSpent: filteredProjects.reduce((sum, p) => sum + Number.parseFloat(p.spent), 0),
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -177,17 +162,13 @@ export default function ProjectsPage() {
               </Button>
             </Link>
             <div className="flex-1">
-              <h1 className="text-2xl font-serif font-bold text-foreground">
-                프로젝트별 현황
-              </h1>
-              <p className="text-sm text-muted-foreground mt-1">
-                연구개발 프로젝트 통합 관리
-              </p>
+              <h1 className="text-2xl font-serif font-bold text-foreground">프로젝트별 현황</h1>
+              <p className="text-sm text-muted-foreground mt-1">연구개발 프로젝트 통합 관리</p>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-sm text-muted-foreground">단위:</span>
               <Select value={unit} onValueChange={setUnit}>
-                <SelectTrigger className="w-24 border border-gray-300 shadow-xs">
+                <SelectTrigger className="w-24">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -207,12 +188,8 @@ export default function ProjectsPage() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">
-                    총 프로젝트
-                  </p>
-                  <p className="text-2xl font-bold text-foreground">
-                    {totalStats.totalProjects}
-                  </p>
+                  <p className="text-sm font-medium text-muted-foreground">총 프로젝트</p>
+                  <p className="text-2xl font-bold text-foreground">{totalStats.totalProjects}</p>
                 </div>
                 <TrendingUp className="h-8 w-8 text-chart-1" />
               </div>
@@ -222,9 +199,7 @@ export default function ProjectsPage() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">
-                    총 예산
-                  </p>
+                  <p className="text-sm font-medium text-muted-foreground">총 예산</p>
                   <p className="text-2xl font-bold text-foreground">
                     {formatAmount(totalStats.totalBudget.toString())}
                   </p>
@@ -237,12 +212,8 @@ export default function ProjectsPage() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">
-                    사용액
-                  </p>
-                  <p className="text-2xl font-bold text-foreground">
-                    {formatAmount(totalStats.totalSpent.toString())}
-                  </p>
+                  <p className="text-sm font-medium text-muted-foreground">사용액</p>
+                  <p className="text-2xl font-bold text-foreground">{formatAmount(totalStats.totalSpent.toString())}</p>
                 </div>
                 <Calendar className="h-8 w-8 text-chart-3" />
               </div>
@@ -261,12 +232,12 @@ export default function ProjectsPage() {
                     placeholder="프로젝트명으로 검색..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 border border-gray-300 shadow-xs"
+                    className="pl-10"
                   />
                 </div>
               </div>
               <Select value={filterType} onValueChange={setFilterType}>
-                <SelectTrigger className="w-full md:w-48 border border-gray-300 shadow-xs">
+                <SelectTrigger className="w-full md:w-48">
                   <SelectValue placeholder="프로젝트 유형" />
                 </SelectTrigger>
                 <SelectContent>
@@ -277,7 +248,7 @@ export default function ProjectsPage() {
                 </SelectContent>
               </Select>
               <Select value={filterStatus} onValueChange={setFilterStatus}>
-                <SelectTrigger className="w-full md:w-48 border border-gray-300 shadow-xs">
+                <SelectTrigger className="w-full md:w-48">
                   <SelectValue placeholder="진행 상태" />
                 </SelectTrigger>
                 <SelectContent>
@@ -295,27 +266,16 @@ export default function ProjectsPage() {
         {/* Projects Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
           {filteredProjects.map((project) => (
-            <Card
-              key={project.id}
-              className="hover:shadow-lg transition-shadow cursor-pointer"
-            >
+            <Card key={project.id} className="hover:shadow-lg transition-shadow cursor-pointer">
               <CardHeader className="pb-4">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
-                    <CardTitle className="text-lg font-serif mb-2">
-                      {project.name}
-                    </CardTitle>
+                    <CardTitle className="text-lg font-serif mb-2">{project.name}</CardTitle>
                     <div className="flex items-center gap-2 mb-2">
-                      <Badge
-                        className={`text-xs ${getTypeColor(project.type)}`}
-                      >
-                        {project.type}
-                      </Badge>
+                      <Badge className={`text-xs ${getTypeColor(project.type)}`}>{project.type}</Badge>
                       <div className="flex items-center gap-1">
                         {getStatusIcon(project.status)}
-                        <span className="text-sm text-muted-foreground">
-                          {project.status}
-                        </span>
+                        <span className="text-sm text-muted-foreground">{project.status}</span>
                       </div>
                     </div>
                   </div>
@@ -343,15 +303,11 @@ export default function ProjectsPage() {
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <p className="text-muted-foreground">예산</p>
-                      <p className="font-medium">
-                        {formatAmount(project.budget)}
-                      </p>
+                      <p className="font-medium">{formatAmount(project.budget)}</p>
                     </div>
                     <div>
                       <p className="text-muted-foreground">사용액</p>
-                      <p className="font-medium">
-                        {formatAmount(project.spent)}
-                      </p>
+                      <p className="font-medium">{formatAmount(project.spent)}</p>
                     </div>
                     <div>
                       <p className="text-muted-foreground">팀 규모</p>
@@ -390,13 +346,11 @@ export default function ProjectsPage() {
         {filteredProjects.length === 0 && (
           <Card className="text-center py-12">
             <CardContent>
-              <p className="text-muted-foreground">
-                검색 조건에 맞는 프로젝트가 없습니다.
-              </p>
+              <p className="text-muted-foreground">검색 조건에 맞는 프로젝트가 없습니다.</p>
             </CardContent>
           </Card>
         )}
       </div>
     </div>
-  );
+  )
 }
